@@ -588,7 +588,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:13.5px;col
     r.outputEncoding=T.sRGBEncoding;r.setPixelRatio(Math.min(2,devicePixelRatio));stage.prepend(r.domElement);
     const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,16/9,.01,2000);
     sc.add(new T.HemisphereLight(0xffffff,0x8a8070,1.05));const d=new T.DirectionalLight(0xffffff,1.15);d.position.set(3,5,4);sc.add(d);
-    const ctl=new T.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.autoRotate=reduce;ctl.autoRotateSpeed=1.2;
+    const ctl=new T.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.enableZoom=false;ctl.enablePan=false;ctl.rotateSpeed=1.4;ctl.autoRotate=reduce;ctl.autoRotateSpeed=1.2;
     const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
     const ro=new ResizeObserver(size);ro.observe(stage);size();
     V={T,r,sc,cam,ctl,obj:null};let rot=0;const tick=()=>{if(V.obj&&!reduce){const goal=-.6+window.__p3*Math.PI*1.8;rot+=(goal-rot)*.08;V.obj.rotation.y=rot;}ctl.update();r.render(sc,cam);requestAnimationFrame(tick);};tick();show(current);
