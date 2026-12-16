@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The North Window — 포트폴리오</title>
+<meta name="claude:search" content="3D 인터랙티브 웹 졸업작품 THE NORTH WINDOW를 소개하는 스크롤형 포트폴리오 웹사이트입니다. 타이틀 일러스트, 게임 규칙과 표정이 바뀌는 캐릭터, 실제 게임 화면, 돌려보는 3D 모델, 개발 결정과 코드, 보안 점검을 차례로 보여줍니다. 흰색 · 회색 · 남색 · 검정 면이 번갈아 나오는 애플 제품 페이지 같은 구성입니다.">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 애플 제품 페이지처럼 깨끗하고 자신 있게. 한 화면에 한 가지 이야기
+   IDEA: 작은 상점의 ‘주문서’와 ‘진열장’ — 규칙은 주문서로, 결과물은 진열장처럼 보여줌
+   PICTURE: 잘리지 않은 타이틀 그림, 표정이 바뀌는 캐릭터, 실제 게임 화면, 돌려보는 3D 모델
+   COLOUR and TYPE: 흰색 · 연회색 · 남색 · 검정 면을 번갈아, 파란 포인트 하나 / Pretendard 하나, 코드만 JetBrains Mono
+   LAYOUT: 면이 바뀔 때마다 배치도 바뀜 — 중앙 제목, 좌우 교차, 꽉 찬 이미지, 가로 타임라인 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000);--gray:light-dark(#f5f5f7,#111113);--card:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--acc:light-dark(#0071e3,#2997ff);--line:light-dark(#e5e5ea,#2c2c2e);--code:light-dark(#f5f5f7,#1c1c1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.012em;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,56px)}h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.025em;line-height:1.3}
+p{margin:0}img{display:block;max-width:100%}a{color:var(--acc)}button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(88px,12vw,150px) 0}.gray{background:var(--gray)}
+.navy{background:#0d1426;color:#f5f5f7}.black{background:#000;color:#f5f5f7}
+.eye{display:block;font-weight:600;font-size:clamp(15px,1.3vw,18px);color:var(--acc);margin-bottom:12px}
+.navy .eye,.black .eye{color:#5eb1ff}
+.sub{font-size:clamp(17px,1.6vw,21px);color:var(--mut);margin-top:16px;max-width:40em;line-height:1.55}
+.navy .sub,.black .sub{color:#a1a1a6}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}html{scroll-behavior:smooth;scroll-padding-top:56px;overflow-x:clip}#play{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);transition:background .3s}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:52px}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap;letter-spacing:-.02em}
+.links{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;flex:1}
+.links a{flex:none;font-size:13px;color:var(--mut);text-decoration:none;padding:16px 0}.links a:hover{color:var(--ink)}
+.go{flex:none;background:var(--acc);color:#fff;text-decoration:none;font-size:13px;padding:6px 14px;border-radius:999px}
+.nav.dk{background:rgba(0,0,0,.72);border-color:rgba(255,255,255,.1)}.nav.dk .brand{color:#f5f5f7}.nav.dk .links a{color:#a1a1a6}
+@media(max-width:720px){.go{display:none}}
+</style>
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#top">The North Window</a>
+  <div class="links"><a href="#game">게임</a><a href="#play">플레이</a><a href="#decision">개발 결정</a><a href="#assets">3D 모델</a><a href="#making">제작</a><a href="#code">코드</a><a href="#security">보안</a><a href="#after">회고</a></div>
+  <a class="go" href="https://claude.ai/artifact/RNp728Zzx83R4S1B9gj3i7">플레이 ↗</a>
+</div></nav>
+
+<style>
+.hero{background:#0b0f1a;overflow:hidden}.hero img{will-change:transform,opacity}
+.hero img{width:100%;height:auto;max-height:86vh;object-fit:cover;object-position:center 20%;animation:hz 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hz{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;padding:clamp(48px,7vw,84px) 0 0}
+.intro h1{font-size:clamp(38px,5.6vw,68px);letter-spacing:-.045em;line-height:1.08}
+.intro .meta{font-size:15px;color:var(--mut);line-height:1.7}
+.btns{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500}
+.tlink{color:var(--acc);text-decoration:none;font-weight:500}.tlink::after{content:" ›"}
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,64px)}
+.gl div{background:var(--gray);border-radius:20px;padding:20px 22px}
+.gl small{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}.gl b{font-size:17px;letter-spacing:-.02em;line-height:1.4}
+.gl .w{grid-column:1/-1}.gl .w b{font-weight:500;font-size:16px}
+@media(max-width:860px){.intro{grid-template-columns:1fr}.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header id="top" class="hero"><img src="img/title_bg.webp" alt="THE NORTH WINDOW 타이틀 화면 일러스트" width="1672" height="941"></header>
+<section style="padding-bottom:clamp(88px,12vw,150px)"><div class="wrap">
+  <div class="intro">
+    <h1>날씨를 병에 담아<br>빌려주는 상점 이야기</h1>
+    <div><p class="meta">졸업작품 · 3D 인터랙티브 웹 게임<br>NULL503STUDIO · 팀장 / PM · 백채윤</p>
+      <div class="btns"><a class="btn" href="https://claude.ai/artifact/RNp728Zzx83R4S1B9gj3i7">브라우저에서 플레이 ↗</a><a class="tlink" href="#code">코드 보기</a></div></div>
+  </div>
+  <div class="gl">
+    <div><small>역할</small><b>팀장 · PM</b></div>
+    <div><small>기간 · 팀</small><b>2026.08 – 12 · 3인</b></div>
+    <div><small>기술</small><b>Three.js · JavaScript · Web Audio · Raspberry Pi</b></div>
+    <div><small>결과</small><b>졸업전시 출품 · 웹에서 바로 플레이</b></div>
+    <div class="w"><small>내가 한 일</small><b>기획과 일정 관리 · 전시 2주 전 Unity → 웹 전환 결정 · 팀 결과물 통합 · 대화 · 인벤토리 · 지도 UI와 초상화 · 오프닝 영상 · 요구사항 정의와 테스트 · 전시 운영</b></div>
+  </div>
+</div></section>
+
+
+
+<style>
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:56px}
+.tile{background:var(--card);border-radius:28px;padding:clamp(24px,3vw,36px)}
+.tile h3{margin-bottom:6px}.tile p.s{color:var(--mut);font-size:15.5px}
+.wx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.tile.dkt{background:#0d1426;color:#f5f5f7}.tile.dkt p.s{color:#a1a1a6}
+.wx div{text-align:center;padding:8px 0 0}
+.wx img{width:64px;height:64px;filter:drop-shadow(0 0 14px rgba(120,180,255,.35));object-fit:contain;margin:0 auto 8px}.wx b{display:block;font-size:15px}.wx span{font-size:12.5px;color:#a1a1a6;line-height:1.4;display:block}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:24px}
+.grade span{text-align:center;padding:14px 0;border-radius:14px;background:var(--gray);font-weight:700;font-size:20px;color:var(--mut)}
+.grade span.on{background:var(--acc);color:#fff}
+.glabel{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:8px}
+.order{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.order img{width:84px;height:84px;border-radius:50%;object-fit:cover}
+.order ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.order li{background:var(--gray);border-radius:999px;padding:6px 14px;font-size:15px}.order li::before{content:"✓ ";color:var(--acc);font-weight:700}
+.chip{background:var(--acc);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;white-space:nowrap}
+@media(max-width:860px){.rules{grid-template-columns:1fr}.order{grid-template-columns:auto 1fr}.order .chip{grid-column:1/-1;justify-self:start}}
+@media(max-width:480px){.wx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band gray" id="game"><div class="wrap">
+  <div class="center"><span class="eye rv">게임</span><h2 class="rv d1">종류를 고르고,<br>세기를 맞춘다.</h2>
+  <p class="sub rv d2">손님이 원하는 날씨를 병에서 찾아 건네는 상점. 평범한 주문을 처리하던 견습 주인은, 품절된 북쪽 서리를 구하러 처음으로 마을 밖으로 나섭니다.</p></div>
+  <div class="rules">
+    <div class="tile dkt rv"><h3>날씨에는 종류가 있고</h3><p class="s">가구를 조사하면 날씨 병을 얻습니다.</p>
+      <div class="wx"><div><img src="img/icon_rain.webp" alt=""><b>비</b><span>이슬비 · 가벼운 비 · 천둥비</span></div><div><img src="img/icon_wind.webp" alt=""><b>바람</b><span>따뜻한 바람</span></div><div><img src="img/icon_cloud.webp" alt=""><b>하늘</b><span>맑음 · 햇빛 · 안개</span></div><div><img src="img/icon_frost.webp" alt=""><b>겨울</b><span>눈 · 북쪽 서리</span></div></div></div>
+    <div class="tile rv d1"><h3>세기는 A부터 D까지</h3><p class="s">종류와 등급이 모두 요청 범위 안이어야 손님이 만족합니다.</p>
+      <div class="grade"><span>A</span><span class="on">B</span><span class="on">C</span><span class="on">D</span></div><div class="glabel"><span>강함</span><span>예: 요청 등급 B~D</span><span>약함</span></div></div>
+    <div class="tile order rv"><img src="img/faces/a0.webp" alt="손님 A"><div><h3>첫 주문 — 꽃집 사장님</h3><p class="s">“꽃들이 시들시들해서 말이야. 너무 센 건 필요 없고.”</p><ul><li>햇빛</li><li>가벼운 비</li><li>따뜻한 바람</li></ul></div><span class="chip">B ~ D 등급</span></div>
+  </div>
+</div></section>
+
+<style>
+.navy h2{background:linear-gradient(90deg,#ffffff 20%,#8ec5ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:56px}
+.cast figure{margin:0;text-align:center}
+.cast .f{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1b2338}
+.cast .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.cast b{display:block;margin-top:14px;font-size:17px}.cast span{font-size:14px;color:#a1a1a6}
+.cast .n{display:block;font-size:12.5px;color:#5eb1ff;margin-top:2px}
+@media(max-width:700px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band navy" id="cast"><div class="wrap">
+  <div class="center"><span class="eye rv">캐릭터</span><h2 class="rv d1">다섯 명, 서른한 가지 표정</h2>
+  <p class="sub rv d2">대사마다 표정 이름만 적으면 대화창 초상화가 바뀌도록 만들었습니다. 아래 초상화는 실제 게임 파일의 표정을 차례로 보여줍니다.</p></div>
+  <div class="cast"><figure class="rv d0"><div class="f" data-k="me" data-n="6"><img class="fa" src="img/faces/me0.webp" alt="나"><img class="fb" src="img/faces/me1.webp" alt="" style="opacity:0"></div><b>나</b><span>견습 주인</span><span class="n">표정 6가지</span></figure><figure class="rv d1"><div class="f" data-k="butler" data-n="6"><img class="fa" src="img/faces/butler0.webp" alt="집사"><img class="fb" src="img/faces/butler1.webp" alt="" style="opacity:0"></div><b>집사</b><span>가게 관리인</span><span class="n">표정 6가지</span></figure><figure class="rv d2"><div class="f" data-k="ann" data-n="6"><img class="fa" src="img/faces/ann0.webp" alt="앤"><img class="fb" src="img/faces/ann1.webp" alt="" style="opacity:0"></div><b>앤</b><span>철물점</span><span class="n">표정 6가지</span></figure><figure class="rv d3"><div class="f" data-k="a" data-n="7"><img class="fa" src="img/faces/a0.webp" alt="손님 A"><img class="fb" src="img/faces/a1.webp" alt="" style="opacity:0"></div><b>손님 A</b><span>꽃집 사장님</span><span class="n">표정 7가지</span></figure><figure class="rv d3"><div class="f" data-k="b" data-n="6"><img class="fa" src="img/faces/b0.webp" alt="손님 B"><img class="fb" src="img/faces/b1.webp" alt="" style="opacity:0"></div><b>손님 B</b><span>레스토랑 셰프</span><span class="n">표정 6가지</span></figure></div>
+</div></section>
+
+<style>
+.zz{display:grid;gap:clamp(64px,9vw,120px);margin-top:64px}
+.zr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.zr:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}.zr:nth-child(even) .zi{order:2}
+.zi img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;box-shadow:0 24px 60px -28px rgba(0,0,0,.4)}
+.zi.rv{transform:translateX(-56px) scale(.97)}.zr:nth-child(even) .zi.rv{transform:translateX(56px) scale(.97)}.zi.rv.in{transform:none}
+.zt .no{font-weight:700;color:var(--acc);font-size:15px}.zt h3{font-size:clamp(24px,2.6vw,34px);margin:6px 0 12px;letter-spacing:-.035em}.zt p{color:var(--mut)}
+@media(max-width:860px){.zr,.zr:nth-child(even){grid-template-columns:1fr}.zr:nth-child(even) .zi{order:0}}
+</style>
+<section class="band" id="play"><div class="wrap">
+  <div class="center"><span class="eye rv">플레이</span><h2 class="rv d1">시작부터 퀘스트 완료까지, 한 번에.</h2>
+  <p class="sub rv d2">전시 관람객이 몇 분 안에 끝까지 플레이할 수 있도록 범위를 정했습니다. 모두 실제 게임 화면입니다.</p></div>
+  <div class="zz"><div class="zr"><div class="zi rv"><img src="img/s_login.jpg" alt="얼굴인식으로 입장" loading="lazy"></div><div class="zt rv d1"><span class="no">01</span><h3>얼굴인식으로 입장</h3><p>카메라 앞에서 표정을 지으면 라즈베리파이가 인식하고, 성공 신호를 받은 웹이 게임을 엽니다.</p></div></div><div class="zr"><div class="zi rv"><img src="img/c_shop.jpg" alt="가게, 첫 손님의 주문" loading="lazy"></div><div class="zt rv d1"><span class="no">02</span><h3>가게, 첫 손님의 주문</h3><p>햇빛 · 가벼운 비 · 따뜻한 바람을 B~D등급으로. 가구를 조사해 날씨 병을 모으면 체크리스트에 하나씩 표시됩니다.</p></div></div><div class="zr"><div class="zi rv"><img src="img/c_dlg_ann.jpg" alt="광장의 철물점" loading="lazy"></div><div class="zt rv d1"><span class="no">03</span><h3>광장의 철물점</h3><p>두 번째 손님의 북쪽 서리가 품절. 철물점의 앤에게 서리를 담을 특수 공병을 받습니다.</p></div></div><div class="zr"><div class="zi rv"><img src="img/c_north.jpg" alt="북쪽 서리 언덕" loading="lazy"></div><div class="zt rv d1"><span class="no">04</span><h3>북쪽 서리 언덕</h3><p>지도를 펼쳐 북쪽으로. 로딩 화면을 지나 눈 덮인 길을 따라 채집터를 찾습니다.</p></div></div><div class="zr"><div class="zi rv"><img src="img/s_minigame.jpg" alt="서리 채집" loading="lazy"></div><div class="zt rv d1"><span class="no">05</span><h3>서리 채집</h3><p>좌우로 공병을 움직여 서리를 모으는 미니게임. 성공하면 가게로 돌아가 손님에게 건넵니다.</p></div></div></div>
+</div></section>
+
+<style>
+.xp{height:150vh;position:relative}
+.xpin{position:sticky;top:0;height:100vh;overflow:hidden}
+.ximg{position:absolute;inset:0;background:#111 url(img/c_square.jpg) center/cover;clip-path:inset(14% 16% 14% 16% round 32px);will-change:clip-path}
+.xveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.75));opacity:0}
+.xtxt{position:absolute;left:0;right:0;bottom:clamp(40px,7vw,80px);color:#fff;opacity:0;transform:translateY(30px)}.xtxt .eye{color:#7cc0ff}
+@media (prefers-reduced-motion:reduce){.xp{height:auto}.xpin{position:relative;height:80vh}.ximg{clip-path:none}.xveil,.xtxt{opacity:1;transform:none}}
+.full{position:relative;height:min(82vh,760px);background:#111 url(img/s_square.jpg) center/cover;display:flex;align-items:flex-end;color:#fff}
+.full::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
+.full .wrap{position:relative;width:100%;padding-bottom:clamp(40px,6vw,72px)}
+.full .eye{color:#7cc0ff}.full h2{max-width:12em}
+.tline{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:8px;padding-top:30px}
+.tline::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.tline div{position:relative}
+.tline div::before{content:"";position:absolute;top:-27px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--mut)}
+.tline .hl::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 20%,transparent)}
+.tline small{display:block;font-size:13px;color:var(--mut)}.tline b{display:block;font-size:17px;margin:2px 0}.tline span{font-size:14px;color:var(--mut)}
+.tline .hl b{color:var(--acc)}
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.vs div{background:var(--gray);border-radius:24px;padding:26px}
+.vs h3{font-size:19px;margin-bottom:8px}.vs p{color:var(--mut);font-size:15.5px}
+.vs .q{background:var(--ink);color:var(--bg)}.vs .q p{color:var(--bg);font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.03em;line-height:1.35}
+@media(max-width:860px){.tline{grid-template-columns:1fr;padding-top:0;padding-left:30px}.tline::before{left:6px;right:auto;top:0;bottom:0;width:2px;height:auto}.tline div::before{top:4px;left:-30px}.tline div{padding-bottom:18px}.vs{grid-template-columns:1fr}}
+</style>
+<section class="xp" id="decision"><div class="xpin">
+  <div class="ximg" id="ximg" role="img" aria-label="실제 게임 화면 — Three.js로 다시 만든 광장"></div><div class="xveil" id="xveil"></div>
+  <div class="xtxt" id="xtxt"><div class="wrap"><span class="eye">개발 결정</span><h2>전시 2주 전,<br>Unity에서 웹으로.</h2><p class="sub" style="color:#d2d2d7">위 화면은 전환 후 Three.js로 다시 만든 광장입니다.</p></div></div>
+</div></section>
+<section class="band" style="padding-top:clamp(64px,8vw,96px)"><div class="wrap">
+  <div class="tline rv"><div class=""><small>2026.08</small><b>Unity · C#으로 시작</b><span>PC 3D 데모 목표</span></div><div class=""><small>09 – 10</small><b>범위 축소</b><span>“첫 메인 퀘스트까지”</span></div><div class="hl"><small>11.19</small><b>웹으로 전환</b><span>전시 2주 전 결정</span></div><div class=""><small>11.19 – 12.01</small><b>Three.js로 재구성</b><span>3D · 대화 · 사운드 · 파이 통합</span></div><div class=""><small>12.02</small><b>졸업전시 출품</b><span>전시 PC에서 시연</span></div></div>
+  <div class="vs">
+    <div class="rv"><h3>Unity</h3><p>빌드 후 설치해야 실행되고, 고칠 때마다 다시 빌드. 표현력은 높음.</p></div>
+    <div class="rv d1"><h3>Web · Three.js</h3><p>브라우저에서 바로 실행, 파일만 바꾸면 반영. 표현력은 모델 최적화와 저사양 모드로 보완.</p></div>
+    <div class="q rv d2"><p>완성도 높은 일부보다, 처음부터 끝까지 동작하는 전체.</p></div>
+  </div>
+</div></section>
+
+<style>
+.p3{height:240vh;position:relative}
+.p3pin{position:sticky;top:52px;height:calc(100vh - 52px);display:flex;align-items:center}.p3pin .wrap{width:100%}
+.p3 h2{font-size:clamp(28px,3.6vw,46px)}.p3 .sub{margin-top:10px;font-size:clamp(15px,1.3vw,18px)}
+.p3 .stage{width:min(100%,calc((100vh - 300px) * 16 / 9));margin:24px auto 0}
+@media (prefers-reduced-motion:reduce){.p3{height:auto;padding:120px 0}.p3pin{position:static;height:auto}}
+@media(max-width:700px){.p3 .stage{width:100%}}
+.stage{position:relative;aspect-ratio:16/9;max-width:1080px;margin:48px auto 0;background:radial-gradient(ellipse at 50% 62%,#26272b,#000 64%);border-radius:24px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.stage img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.stage .msg{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:13px;color:#86868b}
+.segs{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:999px;background:var(--gray);width:max-content;max-width:100%}
+.seg{border:0;background:none;min-height:40px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--mut)}
+.seg[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.black .segs{background:#1c1c1e;margin:24px auto 0}.black .seg{color:#a1a1a6}.black .seg[aria-selected=true]{background:#3a3a3c;color:#f5f5f7}
+.arw{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#f5f5f7;font-size:30px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s}
+.arw:hover{background:rgba(255,255,255,.2)}.arw.l{left:18px}.arw.r{right:18px}
+.mlab{position:absolute;left:24px;top:20px;z-index:2;text-align:left}.mlab b{display:block;font-size:20px;color:#f5f5f7;letter-spacing:-.02em}.mlab span{font-size:13.5px;color:#a1a1a6}
+.mcount{position:absolute;right:24px;top:24px;font-size:13px;color:#86868b;z-index:2}
+@media(max-width:700px){.mlab{left:14px;top:12px}.mlab b{font-size:16px}.mlab span{display:none}.mcount{right:14px;top:14px}.arw{width:40px;height:40px;font-size:24px}.arw.l{left:8px}.arw.r{right:8px}}
+</style>
+<section class="black p3" id="assets"><div class="p3pin"><div class="wrap">
+  <div class="center"><span class="eye rv">3D 모델</span><h2 class="rv d1">게임 속 건물, 직접 돌려보기.</h2>
+  <p class="sub rv d2">실제 게임 파일에서 꺼낸 GLTF 모델입니다. 스크롤하면 돌아가고, 드래그 · 확대도 됩니다.</p></div>
+  <div class="stage rv" id="stage" tabindex="0" aria-label="3D 모델 보기 — 좌우 화살표로 넘기기">
+    <img class="poster" id="poster" src="img/poster_shop.jpg" alt="상점 외관 3D 모델">
+    <button class="arw l" id="mprev" type="button" aria-label="이전 모델">‹</button><button class="arw r" id="mnext" type="button" aria-label="다음 모델">›</button>
+    <div class="mlab"><b id="mname">상점 외관</b><span id="mdesc">광장에 서 있는 THE NORTH WINDOW 건물</span></div>
+    <div class="mcount" id="mcount">1 / 4</div>
+    <span class="msg" id="mmsg">스크롤하거나 드래그해서 돌려보기</span>
+  </div>
+</div></div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.nums div{text-align:center}.nums b{display:block;font-size:clamp(48px,6.5vw,84px);font-weight:800;letter-spacing:-.05em;line-height:1}.nums span{font-size:15px;color:var(--mut)}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:64px}
+.roles div{background:var(--card);border-radius:22px;padding:22px 22px 20px;border-top:3px solid var(--acc)}
+.roles b{display:block;font-size:clamp(18px,1.7vw,21px);letter-spacing:-.03em;margin-bottom:4px}.roles span{font-size:14px;color:var(--mut);line-height:1.45;display:block}
+.who2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.who2 div{background:var(--card);border-radius:22px;padding:22px 24px}.who2 h3{font-size:17px;margin-bottom:4px}.who2 p{font-size:15px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}.tags span{background:var(--card);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
+@media(max-width:860px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.who2{grid-template-columns:1fr}}
+.who{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:64px}
+.who div{background:var(--card);border-radius:24px;padding:26px}.who h3{font-size:19px;margin-bottom:8px}.who p{font-size:15.5px;color:var(--mut)}
+.stack{margin-top:16px;background:var(--card);border-radius:24px;padding:22px 26px;font-size:15px;color:var(--mut);line-height:1.9}.stack b{color:var(--ink)}
+.archbox{margin-top:56px;background:#0d1426;color:#f5f5f7;border-radius:32px;padding:clamp(28px,4vw,48px)}.archbox>h3{font-size:24px}.archbox>p{color:#a1a1a6;margin-top:4px}
+.archbox .arch{margin-top:28px}.archbox .end,.archbox .core{background:#18213a}.archbox .end b,.archbox .core b,.archbox .core .t{color:#f5f5f7}.archbox .end,.archbox .core div{color:#a1a1a6}
+.archbox .ar{position:relative;color:#5eb1ff;padding-bottom:10px}.archbox .ar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#5eb1ff 0 40%,transparent 40% 100%);background-size:16px 2px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:16px 0}}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,2.2fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:16px}
+.arch .end{background:var(--card);border-radius:20px;padding:20px;text-align:center;font-size:14px;color:var(--mut)}.arch .end b{display:block;color:var(--ink);font-size:16px}
+.arch .ar{font-size:13px;color:var(--acc);font-weight:600;text-align:center}
+.core{background:var(--card);border-radius:20px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
+.core div{font-size:13.5px;color:var(--mut);line-height:1.5}.core b{display:block;color:var(--ink);font-size:14.5px}
+.core .t{grid-column:1/-1;font-weight:700;color:var(--ink);font-size:15px}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.who{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.arch .ar{transform:rotate(90deg)}.core{grid-template-columns:1fr}}
+</style>
+<section class="band gray" id="making"><div class="wrap">
+  <div class="center"><span class="eye rv">제작</span><h2 class="rv d1">팀장이자 PM으로,<br>기획부터 전시까지.</h2></div>
+  <div class="nums"><div><b data-c="24">24</b><span>3D 모델</span></div><div><b data-c="31">31</b><span>대화 초상화</span></div><div><b data-c="52">52</b><span>대사 정리</span></div><div><b data-c="4">4</b><span>장소별 BGM</span></div></div>
+  <div class="roles">
+    <div class="rv"><b>기획 · 시나리오</b><span>세계관 · 인물 · 퀘스트 구조, 대사 52줄</span></div>
+    <div class="rv d1"><b>팀장 · PM</b><span>3인 팀 일정 · 역할 분배</span></div>
+    <div class="rv d2"><b>Unity → 웹 전환</b><span>전시 2주 전 결정 · 재구성</span></div>
+    <div class="rv d3"><b>결과물 통합</b><span>3D · 그래픽 · 영상을 웹 하나로</span></div>
+    <div class="rv"><b>UI 설계</b><span>대화창 · 인벤토리 · 지도</span></div>
+    <div class="rv d1"><b>초상화 31컷</b><span>5명 × 6~7가지 표정 편집</span></div>
+    <div class="rv d2"><b>오프닝 영상</b><span>제작 · 수정, 썸네일 · 팀 이미지</span></div>
+    <div class="rv d3"><b>테스트 · 전시</b><span>요구사항 정의 · 검수 · 현장 운영</span></div>
+  </div>
+  <div class="who2">
+    <div><h3>팀원</h3><p>라즈베리파이 얼굴인식은 파이 담당 팀원이 맡았습니다.</p></div>
+    <div><h3>AI 활용</h3><p>웹 코드는 Claude와 함께 작성하고 직접 실행해 검증했습니다. 이미지 · 3D 모델 · 영상 초안은 생성형 AI로 만든 뒤 고르고 다듬었습니다.</p></div>
+  </div>
+  <div class="tags"><span>JavaScript</span><span>Three.js r128</span><span>GLTFLoader</span><span>Web Audio API</span><span>Canvas 2D</span><span>Fetch · WebSocket</span><span>Raspberry Pi</span><span>GitHub</span><span>Unity · C#</span><span>Blender</span><span>Tripo</span><span>Runway</span><span>Claude</span><span>ChatGPT</span></div>
+  <div class="archbox rv"><h3>작동 방식</h3><p>웹 페이지 하나에 3D, 대화, 사운드, 외부 장치를 연결했습니다.</p>
+  <div class="arch">
+    <div class="end"><b>Raspberry Pi</b>카메라로 표정 인식</div>
+    <div class="ar">성공 신호 →</div>
+    <div class="core"><div class="t">브라우저 · index.html</div>
+      <div><b>로그인 · 오프닝</b>성공 신호 → 함수 하나로 진입</div><div><b>장면 관리</b>처음 갈 때만 만들고 재사용</div><div><b>3D 렌더링</b>Three.js · GLTF 모델 24개</div>
+      <div><b>게임 상태</b>단계 · 체크리스트 · 인벤토리</div><div><b>대화</b>대사 데이터로 표정 교체</div><div><b>사운드</b>BGM 4곡 + 합성 환경음</div></div>
+    <div class="ar">→</div>
+    <div class="end"><b>미니게임</b>Canvas 2D · Unity 수치 이식</div>
+  </div></div>
+</div></section>
+
+<style>
+.cp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);margin-top:40px;align-items:start}
+.cp[hidden]{display:none}
+.cp-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin-bottom:24px}
+.cp-l h3{margin-bottom:14px}
+.cp-l dl{margin:0;display:grid;gap:14px}.cp-l dt{font-size:13px;font-weight:700;color:var(--acc)}.cp-l dd{margin:2px 0 0;font-size:15.5px}
+.cp-r{position:relative}
+#code .cp-l dd{color:#d2d2d7}#code .cp-l h3{color:#f5f5f7}#code .cp-l dt{color:#5eb1ff}#code .cnote{color:#86868b}
+#code .segs{background:#1c1c1e}#code .seg{color:#a1a1a6}#code .seg[aria-selected=true]{background:#3a3a3c;color:#f5f5f7}
+.win{background:#1c1c1e;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);border:1px solid #2c2c2e}
+.win .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:#2a2a2d;border-bottom:1px solid #333}
+.win .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.win .bar span{flex:1;text-align:center;font-size:12.5px;color:#a1a1a6;margin-right:30px}
+.win .copy{position:static;background:#3a3a3c;color:#f5f5f7;min-height:28px;font-size:12px}
+.win .code{background:#1c1c1e;border-radius:0;color:#e6e6e6}.win .code .c{color:#7f8794}.win .code .s{color:#9fe0b0}.win .code .k{color:#6cb6ff}
+.code{margin:0;background:var(--code);border-radius:20px;padding:24px;font:13.4px/1.66 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;max-height:640px}
+.code code{white-space:pre}.code .c{color:var(--mut)}.code .s{color:light-dark(#2e7d4f,#8fd1a6)}.code .k{color:var(--acc);font-weight:500}
+.copy{position:absolute;right:12px;top:12px;border:0;background:var(--card);border-radius:999px;padding:0 14px;min-height:34px;font-size:13px;cursor:pointer}
+.cnote{font-size:13.5px;color:var(--mut);margin-top:20px}
+@media(max-width:900px){.cp{grid-template-columns:1fr}}
+</style>
+<section class="band black" id="code"><div class="wrap">
+  <div class="center"><span class="eye rv">코드</span><h2 class="rv d1">문제를 찾고, 고치고, 동작하게.</h2>
+  <p class="sub rv d2">실제 프로토타입 코드에서 고른 핵심 장면입니다. 구현은 Claude와 함께 했고, 문제 발견 · 요구사항 정의 · 실행 확인은 직접 했습니다.</p></div>
+  <div class="segs" role="tablist" style="margin:40px auto 0"><button class="seg" role="tab" aria-selected="true" data-i="0">파이 연동</button><button class="seg" role="tab" aria-selected="false" data-i="1">장소 이동</button><button class="seg" role="tab" aria-selected="false" data-i="2">퀘스트</button><button class="seg more" role="tab" aria-selected="false" data-i="3" hidden>대화</button><button class="seg more" role="tab" aria-selected="false" data-i="4" hidden>사운드</button><button class="seg more" role="tab" aria-selected="false" data-i="5" hidden>미니게임</button><button class="seg" type="button" id="moreCode">더 보기 +3</button></div>
+  
+<article class="cp" data-i="0" >
+  <div class="cp-l">
+    <img class="cp-img" src="img/s_login.jpg" alt="실제 로그인 화면 — Sign in with Face Recognition" loading="eager">
+    <h3>라즈베리파이 얼굴인식과 웹 게임 연결</h3>
+    <dl><dt>문제</dt><dd>파이 담당 팀원과 연결 방식(HTTP/WebSocket)과 응답 형식을 맞춰야 했고, 전시장 네트워크가 불안정할 수 있었습니다.</dd><dt>해결</dt><dd>연결 방식과 주소를 <code>PI_CONFIG</code> 한 곳에 모으고, 여러 응답 형식을 허용했습니다. 응답이 늦으면 끊고 조용히 다시 시도하며, 로그인 성공 경로는 함수 하나로 통일했습니다.</dd><dt>결과</dt><dd>파이 쪽 구현이 바뀌어도 설정값만 고치면 됩니다. 연결이 끊겨도 바로 입장 버튼으로 시연을 이어갈 수 있게 했습니다.</dd></dl>
+  </div>
+  <div class="cp-r win"><div class="bar"><i></i><i></i><i></i><span>index.html — 로그인 · 파이 연동</span><button class="copy" type="button">복사</button></div><pre class="code"><code><span class="k">var</span> PI_CONFIG = {
+  MODE: <span class="s">'http'</span>,           <span class="c">// 'off' | 'http' | 'websocket'</span>
+  URL: PI_RESULT_URL,     <span class="c">// 파이 주소는 한 곳에서만 관리</span>
+  POLL_MS: 1000,          <span class="c">// 확인 간격</span>
+  TIMEOUT_MS: 2000,       <span class="c">// 늦으면 끊고 다음 요청</span>
+  SHOW_TEST_BUTTON: <span class="k">true</span>  <span class="c">// 발표 때는 false</span>
+};
+
+<span class="c">// 'success' · true · {success:true} 등 여러 응답 형식 허용</span>
+<span class="k">function</span> isSuccess(v){ … }
+
+<span class="c">// HTTP 폴링 — 타임아웃은 AbortController로</span>
+<span class="k">var</span> ctl = <span class="k">new</span> AbortController();
+<span class="k">var</span> to = setTimeout(<span class="k">function</span>(){ ctl.abort(); }, PI_CONFIG.TIMEOUT_MS);
+fetch(PI_CONFIG.URL, {cache:<span class="s">'no-store'</span>, signal:ctl.signal})
+  .then(<span class="k">function</span>(r){ <span class="k">return</span> r.text(); })
+  .then(<span class="k">function</span>(t){ clearTimeout(to);
+    <span class="k">if</span>(isSuccess(t)){ clearInterval(piTimer); faceOK(); } })
+  .catch(<span class="k">function</span>(){ clearTimeout(to); });   <span class="c">// 실패해도 조용히 재시도</span>
+
+<span class="c">// 로그인 성공은 반드시 이 함수 하나로만 들어옴</span>
+<span class="k">function</span> loginSuccess(){
+  <span class="k">if</span>(loggedIn) <span class="k">return</span>; loggedIn = <span class="k">true</span>;
+  playOpening(<span class="k">function</span>(){ startQuestFlow(); });
+}</code></pre></div>
+</article>
+<article class="cp" data-i="1" hidden>
+  <div class="cp-l">
+    <img class="cp-img" src="img/s_loading.jpg" alt="실제 로딩 화면 — 북쪽 서리 언덕으로 이동 중" loading="lazy">
+    <h3>무거운 장면을 만들 때 화면이 멈춘 것처럼 보이지 않게</h3>
+    <dl><dt>문제</dt><dd>3D 장면을 만드는 동안 메인 스레드가 막혀, 로딩 화면이 그려지기도 전에 화면이 멈춘 것처럼 보일 수 있었습니다.</dd><dt>해결</dt><dd>로딩 화면을 먼저 띄우고 <code>requestAnimationFrame</code>을 두 번 기다린 뒤 장면을 생성합니다. 한 번 만든 장면은 캐시해 재사용하고, 무거운 가게 모델은 시작 2.5초 뒤 미리 받습니다.</dd><dt>결과</dt><dd>장소를 옮길 때마다 지역 그림과 팁이 담긴 로딩 화면이 먼저 보이고, 두 번째 방문부터는 장면을 다시 만들지 않습니다.</dd></dl>
+  </div>
+  <div class="cp-r win"><div class="bar"><i></i><i></i><i></i><span>index.html — travel()</span><button class="copy" type="button">복사</button></div><pre class="code"><code><span class="c">// 처음 갈 때만 장면을 만들고, 이후에는 재사용</span>
+<span class="k">function</span> getScene(id){ <span class="k">if</span>(!SC[id]) BUILD[id](); <span class="k">return</span> SC[id]; }
+
+<span class="k">function</span> travel(to, spawnKey){
+  <span class="k">if</span>(trans) <span class="k">return</span>;                    <span class="c">// 이동 중 중복 호출 방지</span>
+  trans = <span class="k">true</span>; keys = {};             <span class="c">// 이동 중 키 입력 초기화</span>
+  loadEl.classList.add(<span class="s">'on'</span>);          <span class="c">// 로딩 화면부터 띄움</span>
+  <span class="k">var</span> t0 = performance.now();
+  <span class="c">// 두 프레임 기다려 로딩 화면이 실제로 그려진 뒤 생성 시작</span>
+  requestAnimationFrame(<span class="k">function</span>(){ requestAnimationFrame(<span class="k">function</span>(){
+    setTimeout(<span class="k">function</span>(){
+      <span class="k">var</span> s = getScene(to);
+      applyScene(s, spawnKey); onEnterScene(to);
+      <span class="c">// 깜빡이지 않게 최소 표시 시간 보장</span>
+      <span class="k">var</span> wait = Math.max(700, 1500 - (performance.now() - t0));
+      setTimeout(<span class="k">function</span>(){ loadEl.classList.remove(<span class="s">'on'</span>); }, wait);
+    }, 60);
+  }); });
+}
+
+<span class="c">// 무거운 가게 3D 모델은 시작 2.5초 뒤 미리 받기</span>
+setTimeout(<span class="k">function</span>(){ loadScript(<span class="s">'shop_model.js'</span>); }, 2500);</code></pre></div>
+</article>
+<article class="cp" data-i="2" hidden>
+  <div class="cp-l">
+    <img class="cp-img" src="img/s_shop.jpg" alt="실제 화면 — 왼쪽 위 퀘스트 체크리스트, 가운데 안내 문구" loading="lazy">
+    <h3>지금 해야 할 일이 항상 화면에 보이게</h3>
+    <dl><dt>문제</dt><dd>처음 보는 전시 관람객은 다음에 어디로 가야 할지 몰라 멈추기 쉽습니다.</dd><dt>해결</dt><dd>진행 단계를 <code>state</code>로 나누고 목표를 체크리스트 객체로 관리합니다. 조사할 때마다 ✓ 표시를 하고, 다 모으면 다음 목표를 자동으로 추가합니다.</dd><dt>결과</dt><dd>현재 목표가 항상 화면에 보입니다. 순서를 어기면 ‘아직 북쪽으로 갈 준비가 되지 않았어요’처럼 안내합니다.</dd></dl>
+  </div>
+  <div class="cp-r win"><div class="bar"><i></i><i></i><i></i><span>index.html — 퀘스트</span><button class="copy" type="button">복사</button></div><pre class="code"><code><span class="k">var</span> QUEST = {title:<span class="s">''</span>, items:[]};
+<span class="k">function</span> setQuest(title, items){
+  QUEST.title = title; QUEST.items = items; renderQuest();
+}
+
+<span class="c">// 손님 A의 요청을 들은 뒤: 단계 전환 + 체크리스트 등록</span>
+state = <span class="s">'collect'</span>;
+setQuest(<span class="s">'손님 A (꽃집 사장님)\n요청 · B~D등급'</span>, [
+  {text:<span class="s">'햇빛'</span>, done:<span class="k">false</span>}, {text:<span class="s">'가벼운 비'</span>, done:<span class="k">false</span>},
+  {text:<span class="s">'따뜻한 바람'</span>, done:<span class="k">false</span>}
+]);
+
+<span class="k">function</span> collect(sp){                    <span class="c">// 가구를 조사했을 때</span>
+  <span class="k">if</span>(sp.got) <span class="k">return</span>;                     <span class="c">// 같은 곳 중복 획득 방지</span>
+  sp.got = <span class="k">true</span>; gotCount++;
+  QUEST.items[sp.idx].done = <span class="k">true</span>;       <span class="c">// ✓ 표시</span>
+  renderQuest();
+  invAdd([<span class="s">'sunC'</span>,<span class="s">'rainD'</span>,<span class="s">'windB'</span>][sp.idx]);   <span class="c">// 인벤토리 추가</span>
+  <span class="k">if</span>(gotCount === SPOTS.length){         <span class="c">// 다 모으면 다음 단계</span>
+    state = <span class="s">'return'</span>;
+    QUEST.items.push({text:<span class="s">'손님에게 날씨 전달하기'</span>, done:<span class="k">false</span>});
+    renderQuest();
+  }
+}</code></pre></div>
+</article>
+<article class="cp" data-i="3" hidden>
+  <div class="cp-l">
+    <img class="cp-img" src="img/c_dlg_ann.jpg" alt="실제 대화 화면 — 대사마다 지정한 표정의 초상화가 바뀜" loading="lazy">
+    <h3>대사와 표정을 데이터로 분리</h3>
+    <dl><dt>문제</dt><dd>대사 52줄마다 어떤 초상화를 띄울지 코드에 직접 적으면, 시나리오를 고칠 때마다 로직까지 손봐야 합니다.</dd><dt>해결</dt><dd>캐릭터별 표정 목록을 배열로 두고, 대사에는 <code>face</code> 이름만 적으면 이미지 경로를 계산하도록 분리했습니다.</dd><dt>결과</dt><dd>시나리오 수정은 대사 데이터만 고치면 끝납니다. 5명 × 6~7표정, 31컷을 한 곳에서 관리합니다.</dd></dl>
+  </div>
+  <div class="cp-r win"><div class="bar"><i></i><i></i><i></i><span>index.html — 대화 · 표정</span><button class="copy" type="button">복사</button></div><pre class="code"><code><span class="c">// 캐릭터별 표정 목록 — 파일 이름 규칙: key + 번호</span>
+<span class="k">var</span> FACES = {
+  <span class="s">'나'</span>:   {key:<span class="s">'me'</span>,     list:[<span class="s">'smile'</span>,<span class="s">'surprise'</span>,<span class="s">'worry'</span>,<span class="s">'laugh'</span>,<span class="s">'flat'</span>,<span class="s">'sweat'</span>]},
+  <span class="s">'집사'</span>: {key:<span class="s">'butler'</span>, list:[<span class="s">'calm'</span>,<span class="s">'stern'</span>,<span class="s">'worry'</span>,<span class="s">'smug'</span>,<span class="s">'surprise'</span>,<span class="s">'angry'</span>]},
+  <span class="s">'앤'</span>:   {key:<span class="s">'ann'</span>,    list:[<span class="s">'smirk'</span>,<span class="s">'laugh'</span>,<span class="s">'fierce'</span>,<span class="s">'pout'</span>,<span class="s">'surprise'</span>,<span class="s">'shy'</span>]},
+  <span class="c">// 손님 A(7), 손님 B(6) …</span>
+};
+<span class="k">function</span> faceSrc(who, face){
+  <span class="k">var</span> F = FACES[who]; <span class="k">if</span>(!F) <span class="k">return</span> <span class="k">null</span>;
+  <span class="k">var</span> i = face ? F.list.indexOf(face) : 0;   <span class="c">// 없으면 기본 표정</span>
+  <span class="k">if</span>(i &lt; 0) i = 0;
+  <span class="k">return</span> FACE_DIR + F.key + i + <span class="s">'.webp'</span>;
+}
+
+<span class="c">// 대사 데이터 — 표정 이름만 적으면 초상화가 바뀜</span>
+{who:<span class="s">'앤'</span>, face:<span class="s">'fierce'</span>, text:<span class="s">'깨 먹지 마라. 요즘 이것도 비싸.'</span>}</code></pre></div>
+</article>
+<article class="cp" data-i="4" hidden>
+  <div class="cp-l">
+    <img class="cp-img" src="img/c_north.jpg" alt="실제 화면 — 북쪽 지역, 바람과 눈 환경음이 커지는 곳" loading="lazy">
+    <h3>소리 파일 없이 만든 날씨 소리</h3>
+    <dl><dt>문제</dt><dd>날씨 종류와 세기, 실내·실외마다 환경음 파일을 따로 준비하면 용량과 작업량이 크게 늘어납니다.</dd><dt>해결</dt><dd>Web Audio API로 화이트 노이즈를 한 번 만들고 필터로 깎아 비·바람 소리를 만들었습니다. 날씨 세기와 실내 여부에 따라 볼륨을 부드럽게 바꾸고, 장소별 BGM 4곡은 따로 재생합니다.</dd><dt>결과</dt><dd>소리 파일 없이 날씨에 반응하는 환경음을 만들었고, 음소거 버튼 하나로 전체를 제어합니다.</dd></dl>
+  </div>
+  <div class="cp-r win"><div class="bar"><i></i><i></i><i></i><span>index.html — Web Audio</span><button class="copy" type="button">복사</button></div><pre class="code"><code><span class="c">// 2초짜리 화이트 노이즈를 만들고</span>
+<span class="k">var</span> len = AC.sampleRate * 2;
+<span class="k">var</span> noiseBuf = AC.createBuffer(1, len, AC.sampleRate);
+<span class="k">var</span> d = noiseBuf.getChannelData(0);
+<span class="k">for</span>(<span class="k">var</span> i = 0; i &lt; len; i++) d[i] = Math.random()*2 - 1;
+
+<span class="c">// 대역 필터로 깎아 ‘빗소리’로 만듦</span>
+<span class="k">var</span> hp = AC.createBiquadFilter(); hp.type = <span class="s">'highpass'</span>; hp.frequency.value = 1400;
+<span class="k">var</span> lp = AC.createBiquadFilter(); lp.type = <span class="s">'lowpass'</span>;  lp.frequency.value = 3500;
+noise().connect(hp); hp.connect(lp); lp.connect(rainG); rainG.connect(master);
+
+<span class="c">// 0.25초마다 날씨 세기에 맞춰 볼륨 조절, 실내에서는 45%</span>
+weather: <span class="k">function</span>(c, dt, indoor){
+  <span class="k">var</span> k = indoor ? .45 : 1;
+  rainG.gain.setTargetAtTime(Math.min(.3, c.rain/5500*.3)*k, AC.currentTime, .4);
+  windG.gain.setTargetAtTime((c.snow &gt; 0 ? .05 : .012)*k, AC.currentTime, .6);
+}</code></pre></div>
+</article>
+<article class="cp" data-i="5" hidden>
+  <div class="cp-l">
+    <img class="cp-img" src="img/s_minigame.jpg" alt="실제 미니게임 화면 — 서리 채집" loading="lazy">
+    <h3>Unity 설계를 웹으로 옮기고, 수치 조정 도구까지</h3>
+    <dl><dt>문제</dt><dd>Unity로 만들던 미니게임을 웹에서도 같은 규칙으로 동작시키고, 난이도 수치를 팀과 빠르게 맞춰야 했습니다.</dd><dt>해결</dt><dd>Unity 컴포넌트(Manager · PlayerController · Spawner) 구조와 수치를 그대로 옮기고, 슬라이더로 바로 조정한 뒤 값을 내보내는 패널을 붙였습니다.</dd><dt>결과</dt><dd>기본값은 45초 안에 서리 15개 수집, 방해물 3회 이하입니다. 실패해도 채집터에서 다시 도전할 수 있습니다.</dd></dl>
+  </div>
+  <div class="cp-r win"><div class="bar"><i></i><i></i><i></i><span>minigame/index.html</span><button class="copy" type="button">복사</button></div><pre class="code"><code><span class="c">// Unity Inspector 값을 그대로 옮긴 파라미터</span>
+<span class="c">// 슬라이더로 조정 → 값 내보내기 → Unity에 그대로 입력</span>
+<span class="k">const</span> P = {
+  targetCount:   { v: 15,  name: <span class="s">"Target Count"</span>,    comp: <span class="s">"Manager"</span> },
+  maxHazardHits: { v: 3,   name: <span class="s">"Max Hazard Hits"</span>, comp: <span class="s">"Manager"</span> },
+  roundDuration: { v: 45,  name: <span class="s">"Round Duration"</span>,  comp: <span class="s">"Manager"</span> },
+  moveSpeed:     { v: 9,   name: <span class="s">"Move Speed"</span>,      comp: <span class="s">"PlayerController"</span> },
+  spawnInterval: { v: 0.8, name: <span class="s">"Spawn Interval"</span>,  comp: <span class="s">"Spawner"</span> },
+  fallSpeed:     { v: 3,   name: <span class="s">"Fall Speed"</span>,      comp: <span class="s">"WeatherItem"</span> },
+  <span class="c">// …</span>
+};
+
+<span class="c">// 매 프레임: 이동 → 생성 → 낙하·흔들림 → 원형 충돌 판정</span>
+S.playerX = Math.max(-P.playerX.v, Math.min(P.playerX.v,
+            S.playerX + dir * P.moveSpeed.v * dt));
+<span class="k">for</span> (<span class="k">const</span> it <span class="k">of</span> S.items) {
+  it.y -= P.fallSpeed.v * dt;
+  it.x = it.baseX + Math.sin(it.phase) * P.swayAmplitude.v;
+  <span class="k">const</span> dx = it.x - hit.x, dy = it.y - hit.y;
+  <span class="k">if</span> (!it.done &amp;&amp; dx*dx + dy*dy &lt; (hit.r + ir) ** 2) {
+    it.done = <span class="k">true</span>; register(it.weather);
+  }
+}</code></pre></div>
+</article>
+  <p class="cnote">코드는 실제 파일에서 발췌했고, 읽기 쉽게 일부를 생략(…)하고 주석을 정리했습니다.</p>
+</div></section>
+
+<style>
+.diff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:48px}
+.diff h3{font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px}
+.st.no{background:light-dark(#fde8e6,#3a1d1a);color:light-dark(#b3261e,#ff8a80)}.st.ok{background:light-dark(#e3f4e8,#14301d);color:light-dark(#1e7a3c,#7ddc98)}.st.plan{background:light-dark(#e8f0fd,#13233d);color:var(--acc)}
+.diff .code{background:var(--card)}
+.dwin{margin-top:48px}.dcode{padding:14px 0;font:13.6px/1.75 "JetBrains Mono",ui-monospace,monospace;color:#e6e6e6;overflow-x:auto}
+.ln{white-space:pre;padding:0 22px 0 0}.ln b{display:inline-block;width:34px;text-align:center;color:#7f8794;font-weight:400}
+.ln.del{background:rgba(255,95,87,.16);color:#ffb4ae}.ln.del b{color:#ff5f57}.ln.add{background:rgba(40,200,64,.15);color:#b6f0c2}.ln.add b{color:#28c840}
+.find div{border-top:3px solid var(--line)}.find div.okc{border-top-color:#28c840}.find div.planc{border-top-color:var(--acc)}
+.find{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.find div{background:var(--card);border-radius:20px;padding:20px}
+.find b{display:block;margin:12px 0 4px;font-size:16px}.find p{font-size:14px;color:var(--mut)}.find p.fx{color:var(--ink);margin-top:8px}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:56px;align-items:center}
+.mini img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px}.mini p{color:var(--mut);margin-top:10px}
+@media(max-width:900px){.diff,.mini{grid-template-columns:1fr}.find{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.find{grid-template-columns:1fr}}
+</style>
+<section class="band gray" id="security"><div class="wrap">
+  <div class="center"><span class="eye rv">보안</span><h2 class="rv d1">전시용으로 단순하게 만든 부분을,<br>다시 보기.</h2>
+  <p class="sub rv d2">코드를 다시 읽으며 문제를 찾았고, 공개된 데모에는 2026.12.11에 바로 고쳐 반영했습니다. 서버가 필요한 부분은 개선안으로 남겼습니다.</p></div>
+  <div class="win dwin rv"><div class="bar"><i></i><i></i><i></i><span>index.html — 공개 데모 수정 (2026.12.11)</span></div><div class="dcode"><div class="ln del"><b>-</b>var PI_RESULT_URL=&#x27;http://10.201.xx.xxx:5000/result&#x27;;</div><div class="ln add"><b>+</b>var PI_RESULT_URL=&#x27;&#x27;;   // 공개 데모: 내부 주소를 코드에 두지 않음</div><div class="ln "><b></b>var PI_CONFIG={</div><div class="ln del"><b>-</b>  MODE:&#x27;http&#x27;,</div><div class="ln add"><b>+</b>  MODE:&#x27;off&#x27;,            // 공개 데모에서는 얼굴인식 연동 끔</div><div class="ln "><b></b>  URL:PI_RESULT_URL,</div><div class="ln del"><b>-</b>  SHOW_TEST_BUTTON:true   // 발표 때는 false로</div><div class="ln add"><b>+</b>  SHOW_TEST_BUTTON:false</div><div class="ln "><b></b>};</div></div></div>
+  <p class="cnote">수정 전 코드의 내부 주소는 이 페이지에서 일부를 가렸습니다.</p>
+  <div class="find"><div class="rv d0 okc"><span class="st ok">반영</span><b>파이 내부 IP가 코드에 고정</b><p>공개 페이지에서 내부 주소가 보임</p><p class="fx">→ 주소를 지우고 전시 때만 설정</p></div><div class="rv d1 okc"><span class="st ok">반영</span><b>테스트 입장 버튼이 켜진 채 공개</b><p>인증 없이 입장 가능</p><p class="fx">→ 버튼을 끄고 ‘데모로 입장’으로 명시</p></div><div class="rv d2 planc"><span class="st plan">개선안</span><b>‘success’ 문자열만 확인</b><p>같은 응답을 흉내 내면 로그인 우회</p><p class="fx">→ 파이가 서명한 일회용 토큰을 서버에서 검증</p></div><div class="rv d3 planc"><span class="st plan">개선안</span><b>http:// · ws:// 평문 통신</b><p>같은 네트워크에서 내용 노출 · 변조</p><p class="fx">→ HTTPS · wss 사용</p></div></div>
+  <div class="mini">
+    <img class="rv" src="img/s_login.jpg" alt="얼굴인식 로그인 화면" loading="lazy">
+    <div class="rv d1"><h3>잘한 점 — 데이터 최소화</h3><p>웹은 카메라 영상이나 얼굴 이미지를 받지 않고, 파이가 판단한 ‘성공’ 결과만 받습니다. 얼굴 데이터가 브라우저와 네트워크로 퍼지지 않는 구조입니다.</p></div>
+  </div>
+</div></section>
+
+<style>
+.after{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.after img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+.retro{display:grid;gap:30px;margin-top:28px}.retro>div{display:grid;grid-template-columns:auto 1fr;column-gap:20px}.retro>div>*:not(.kw){grid-column:2}
+.kw{grid-row:1/4;font-style:normal;font-weight:800;font-size:clamp(34px,3.6vw,46px);letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,var(--acc),#7cc0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.retro small{display:block;font-size:13px;font-weight:700;color:var(--acc)}.retro h3{font-size:20px;margin:2px 0 6px}.retro p{color:var(--mut);font-size:15.5px}
+.exh{margin-top:clamp(64px,8vw,96px);background:var(--gray);border-radius:28px;padding:clamp(24px,3vw,36px)}
+.exh ul{margin:10px 0 0;padding-left:20px;color:var(--mut)}.exh li{margin:4px 0}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:13.5px;color:var(--mut)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){.after{grid-template-columns:1fr}}
+</style>
+<section class="band" id="after"><div class="wrap">
+  <div class="after">
+    <img class="rv" src="img/s_minigame.jpg" alt="실제 게임 화면 — 서리 채집 미니게임" loading="lazy">
+    <div><span class="eye rv">회고</span><h2 class="rv d1">끝까지 동작하게 만들며 배운 것.</h2>
+      <div class="retro">
+        <div class="rv"><em class="kw">완성</em><small>잘한 점</small><h3>끝까지 동작하는 데모</h3><p>범위를 일찍 줄이고 전시 2주 전 개발 방식을 바꿔, 시작부터 퀘스트 완료까지 이어지는 결과물을 전시에 올렸습니다. 연결 실패와 파일 누락에 대비한 우회 장치도 미리 넣었습니다.</p></div>
+        <div class="rv"><em class="kw">전환</em><small>아쉬운 점</small><h3>늦은 전환 결정</h3><p>Unity로 만든 결과물 일부를 웹에 맞게 다시 만들어야 했습니다. 전시 환경을 더 일찍 확인했다면 전환 비용을 줄일 수 있었습니다.</p></div>
+        <div class="rv"><em class="kw">보안</em><small>배운 점</small><h3>편의와 보안 사이</h3><p>외부 장치와 연결되는 기능은 처음부터 인증 방식과 통신 보안을 함께 설계해야 한다는 것, 그리고 팀 결과물을 하나로 묶는 통합도 개발의 일부라는 것을 배웠습니다.</p></div>
+      </div></div>
+  </div>
+  <div class="exh rv"><h3>졸업전시 · 소프트웨어융합과 2026 직무성과발표회</h3>
+    <ul><li>전시 PC 시연 환경 구성, 오류 확인, 현장 운영</li><li>파이 연결이 끊길 때를 대비한 바로 입장 동선</li><li>발표자료 · 시연 영상 · 썸네일 · 팀 프로필 이미지, 팀 소개 사이트(Google Sites)</li></ul></div>
+</div></section>
+
+<footer><div class="wrap"><span>The North Window · 백채윤 · 소프트웨어융합과</span><a href="https://claude.ai/artifact/RNp728Zzx83R4S1B9gj3i7">웹 프로토타입</a></div></footer>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):rio.observe(el));
+
+  const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const el=e.target,n=+el.dataset.c,t0=performance.now();
+    const f=t=>{const k=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}),{threshold:.6});
+  if(!reduce)document.querySelectorAll('[data-c]').forEach(el=>nio.observe(el));
+
+  // 표정 바뀌는 초상화
+  const faces=[...document.querySelectorAll('.cast .f')];
+  faces.forEach(f=>{for(let i=1;i<+f.dataset.n;i++){const im=new Image();im.src='img/faces/'+f.dataset.k+i+'.webp';}});
+  if(!reduce){let step=0;setInterval(()=>{step++;faces.forEach(f=>{const n=+f.dataset.n,i=step%n,a=f.querySelector('.fa'),b=f.querySelector('.fb');const show=step%2?b:a,hide=step%2?a:b;show.src='img/faces/'+f.dataset.k+i+'.webp';show.style.opacity=1;hide.style.opacity=0;});},1600);}
+
+  // 스크롤 연출
+  const nav=document.getElementById('nav'),darks=[...document.querySelectorAll('.navy,.black,.hero')];
+  const hero=document.querySelector('.hero'),himg=hero.querySelector('img');
+    const xp=document.getElementById('decision'),ximg=document.getElementById('ximg'),xveil=document.getElementById('xveil'),xtxt=document.getElementById('xtxt');
+  const p3=document.getElementById('assets');
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-t,3);
+  const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight),0,1);};
+  window.__p3=0;
+  function update(){
+    let dark=darks.some(d=>{const r=d.getBoundingClientRect();return r.top<52&&r.bottom>52;});
+    if(!reduce){
+      const hr=hero.getBoundingClientRect(),hp=cl(-hr.top/hr.height,0,1);
+      himg.style.transform='translateY('+(hp*28)+'%) scale('+(1+hp*.06)+')';himg.style.opacity=1-hp*.55;
+      const xpp=prog(xp),e=ease(cl(xpp/.4,0,1)),t=cl((xpp-.18)/.25,0,1);
+      ximg.style.clipPath='inset('+(14*(1-e))+'% '+(16*(1-e))+'% '+(14*(1-e))+'% '+(16*(1-e))+'% round '+(32*(1-e))+'px)';
+      xveil.style.opacity=t;xtxt.style.opacity=t;xtxt.style.transform='translateY('+(30*(1-t))+'px)';
+      const xr=xp.getBoundingClientRect();if(xr.top<52&&xr.bottom>52&&e>.85)dark=true;
+      window.__p3=prog(p3);
+    }
+    nav.classList.toggle('dk',dark);
+  }
+  let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{update();tk=false;});}},{passive:true});addEventListener('resize',update);update();
+
+
+  // 코드 탭
+  const mc=document.getElementById('moreCode');mc.addEventListener('click',()=>{document.querySelectorAll('#code .seg.more').forEach(b=>b.hidden=false);mc.remove();});
+  const tabs=[...document.querySelectorAll('#code .seg[data-i]')],panels=[...document.querySelectorAll('.cp')];
+  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));panels.forEach(p=>p.hidden=p.dataset.i!==t.dataset.i);}));
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='복사됨';}catch(e){b.textContent='복사 안 됨';}
+    setTimeout(()=>b.textContent='복사',1500);
+  }));
+
+  // 3D 모델 뷰어
+  const stage=document.getElementById('stage'),msg=document.getElementById('mmsg'),poster=document.getElementById('poster'),mdesc=document.getElementById('mdesc');
+  let V=null,current='shop',started=false;const cache={};
+  const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+  const showPoster=t=>{poster.style.opacity=1;msg.textContent=t;};
+  async function start(){
+    if(started)return;started=true;msg.textContent='불러오는 중…';
+    try{await load('lib/three.min.js');await load('lib/GLTFLoader.js');await load('lib/OrbitControls.js');}catch(e){return showPoster('미리보기 이미지로 보여요');}
+    const T=window.THREE;let r;try{r=new T.WebGLRenderer({antialias:true,alpha:true});}catch(e){return showPoster('이 브라우저에서는 3D를 켤 수 없어 미리보기 이미지로 보여요');}
+    r.outputEncoding=T.sRGBEncoding;r.setPixelRatio(Math.min(2,devicePixelRatio));stage.prepend(r.domElement);
+    const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,16/9,.01,2000);
+    sc.add(new T.HemisphereLight(0xffffff,0x8a8070,1.05));const d=new T.DirectionalLight(0xffffff,1.15);d.position.set(3,5,4);sc.add(d);
+    const ctl=new T.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.autoRotate=reduce;ctl.autoRotateSpeed=1.2;
+    const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+    const ro=new ResizeObserver(size);ro.observe(stage);size();
+    V={T,r,sc,cam,ctl,obj:null};let rot=0;const tick=()=>{if(V.obj&&!reduce){const goal=-.6+window.__p3*Math.PI*1.8;rot+=(goal-rot)*.08;V.obj.rotation.y=rot;}ctl.update();r.render(sc,cam);requestAnimationFrame(tick);};tick();show(current);
+  }
+  function frame(o){const {T,cam,ctl}=V;const b=new T.Box3().setFromObject(o),s=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());const R=Math.max(s.x,s.y,s.z);
+    cam.near=R/100;cam.far=R*50;cam.position.set(c.x+R*1.55,c.y+R*.6,c.z+R*1.95);ctl.target.copy(c);cam.updateProjectionMatrix();}
+  function show(k){
+    current=k;poster.src='img/poster_'+k+'.jpg';if(!V)return;if(V.obj)V.sc.remove(V.obj);
+    const done=o=>{if(!o.userData.pv){const T=V.T,pv=new T.Group(),c=new T.Box3().setFromObject(o).getCenter(new T.Vector3());o.position.sub(c);pv.add(o);o.userData.pv=pv;}o=o.userData.pv;V.obj=o;V.sc.add(o);frame(o);poster.style.opacity=0;msg.textContent='스크롤하거나 드래그해서 돌려보기';};
+    if(cache[k])return done(cache[k]);msg.textContent='불러오는 중…';
+    const fail=()=>showPoster('모델을 불러오지 못해 미리보기 이미지로 보여요');
+    load('models/'+k+'.js').then(()=>{const b64=(window.__GLB||{})[k];if(!b64)return fail();const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);window.__GLB[k]=null;
+      new V.T.GLTFLoader().parse(u.buffer,'',g=>{cache[k]=g.scene;if(current===k)done(g.scene);},fail);},fail);
+  }
+  const MD=[["shop", "상점 외관", "광장에 서 있는 THE NORTH WINDOW 건물"], ["hardware", "철물점", "앤이 일하는 곳 — 특수 공병을 받는 장소"], ["clock", "시계탑", "광장 중심의 랜드마크"], ["stall", "노점", "광장의 장식 소품"]];let mi=0;
+  const go=d=>{mi=(mi+d+MD.length)%MD.length;document.getElementById('mname').textContent=MD[mi][1];mdesc.textContent=MD[mi][2];document.getElementById('mcount').textContent=(mi+1)+' / '+MD.length;show(MD[mi][0]);start();};
+  document.getElementById('mprev').addEventListener('click',()=>go(-1));document.getElementById('mnext').addEventListener('click',()=>go(1));
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start();}},{rootMargin:'300px'});io.observe(stage);
+}
+</script>
+</body>
+</html>
